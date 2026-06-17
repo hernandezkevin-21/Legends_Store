@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legends Store | Herramientas Profesionales de Barbería</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: 'var(--color-primary)',
+                        secondary: 'var(--color-secondary)',
+                        customBg: 'var(--color-bg)',
+                        customText: 'var(--color-text)',
+                        cardBg: 'var(--color-card-bg)',
+                        darkPanel: 'var(--color-dark-panel)',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Oswald', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Definición de Variables CSS de Temas */
+        :root {
+            --color-primary: #0137ad;
+            --color-secondary: #7c3aed;
+            --color-bg: #cfc9c9;
+            --color-text: #0c0d0d;
+            --color-card-bg: #ffffff;
+            --color-dark-panel: #111827;
+            --color-glass-rgb: 255, 255, 255;
+            --color-border: #d1d5db;
+        }
+
+        body { 
+            background-color: var(--color-bg); 
+            color: var(--color-text); 
+            overflow-x: hidden;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        .glass { 
+            background: rgba(var(--color-glass-rgb), 0.85); 
+            backdrop-filter: blur(12px); 
+            transition: background 0.5s ease;
+        }
+
+        .hero-gradient { 
+            background: linear-gradient(rgba(1, 55, 173, 0.75), rgba(12, 13, 13, 0.95)); 
+            transition: background 0.5s ease;
+        }
+        
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--color-primary);
+            transition: width 0.3s, background-color 0.5s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        /* Botones flotantes */
+        .float-btn {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: white;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+        .float-btn:hover { transform: scale(1.1) translateY(-3px); }
+        .btn-whatsapp { background-color: #25d366; }
+        .btn-facebook { background-color: #1877f2; }
+        .btn-tiktok { background-color: #000000; }
+
+        /* Endless Brand Marquee */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-inner {
+            display: flex;
+            width: 200%;
+            animation: marquee 25s linear infinite;
+        }
+        .marquee-inner:hover {
+            animation-play-state: paused;
+        }
+
+        /* Transiciones de color suaves para tarjetas y elementos */
+        .card-transition {
+            transition: background-color 0.5s ease, border-color 0.5s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+    </style>
+</head>
+<body class="font-sans">
+
+    <!-- Navegación -->
+    <nav class="fixed w-full z-50 glass border-b border-gray-300 transition-colors duration-500">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Logo con Icono -->
+            <a href="#home" class="flex items-center space-x-2 group">
+                <i class="fas fa-crown text-2xl text-primary animate-bounce group-hover:text-yellow-500 transition-colors duration-500"></i>
+                <span class="text-2xl font-heading font-bold text-primary tracking-tighter italic transition-colors duration-500">LEGENDS STORE</span>
+            </a>
+            <div class="hidden md:flex space-x-8 font-semibold uppercase text-xs tracking-widest">
+                <a href="#home" class="nav-link">Inicio</a>
+                <a href="#about" class="nav-link">Nosotros</a>
+                <a href="#advisor" class="nav-link text-primary transition-colors duration-500"><i class="fas fa-magic mr-1"></i>Asesor Virtual</a>
+                <a href="#gallery" class="nav-link">Catálogo</a>
+                <a href="#contact" class="nav-link">Contacto</a>
+            </div>
+            <div class="flex items-center space-x-3">
+                <!-- Selector de Temas rápido en el header -->
+                <button onclick="toggleThemePanel()" class="bg-primary/10 text-primary p-2 px-3 rounded-full hover:bg-primary hover:text-white transition-all duration-300" title="Cambiar Colores de la Barbería">
+                    <i class="fas fa-palette"></i>
+                </button>
+                <button class="md:hidden text-2xl" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+                <button onclick="toggleCart()" class="relative bg-primary text-white p-2 px-4 rounded-full font-bold hover:bg-blue-800 transition-colors duration-500 flex items-center space-x-2">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span id="cart-count" class="bg-white text-primary text-xs w-5 h-5 rounded-full flex items-center justify-center transition-colors duration-500">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Menú Móvil -->
+    <div id="mobile-menu" class="fixed inset-0 z-40 bg-white transform translate-x-full transition-transform duration-300 md:hidden flex flex-col items-center justify-center space-y-8 text-xl font-bold">
+        <button class="absolute top-6 right-6 text-3xl" onclick="toggleMenu()"><i class="fas fa-times"></i></button>
+        <a href="#home" onclick="toggleMenu()">Inicio</a>
+        <a href="#about" onclick="toggleMenu()">Nosotros</a>
+        <a href="#advisor" onclick="toggleMenu()">Asesor Virtual</a>
+        <a href="#gallery" onclick="toggleMenu()">Catálogo de Productos</a>
+        <a href="#contact" onclick="toggleMenu()">Contacto</a>
+    </div>
+
+    <!-- Panel Personalizador de Colores (Estilo Barbería) -->
+    <div id="theme-panel" class="fixed top-20 right-4 z-50 bg-white/95 backdrop-blur-md p-6 rounded-2xl shadow-2xl border border-gray-200 w-80 transform scale-0 origin-top-right transition-transform duration-300">
+        <div class="flex justify-between items-center mb-4">
+            <h4 class="font-heading font-bold uppercase text-gray-800 tracking-wider flex items-center"><i class="fas fa-sliders-h mr-2 text-primary"></i>Estilo Barbería</h4>
+            <button onclick="toggleThemePanel()" class="text-gray-500 hover:text-red-500 font-bold">&times;</button>
+        </div>
+        <p class="text-xs text-gray-500 mb-4">Selecciona una de nuestras paletas exclusivas para cambiar la atmósfera completa del sitio web en tiempo real:</p>
+        
+        <div class="space-y-3">
+            <!-- Classic Blue -->
+            <button onclick="setTheme('blue')" class="w-full flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:border-blue-600 bg-gray-50 transition text-left">
+                <span class="text-sm font-bold text-gray-800">Classic Blue (Default)</span>
+                <div class="flex space-x-1">
+                    <span class="w-4 h-4 rounded-full bg-[#0137ad]"></span>
+                    <span class="w-4 h-4 rounded-full bg-[#cfc9c9]"></span>
+                </div>
+            </button>
+            <!-- Royal Gold -->
+            <button onclick="setTheme('gold')" class="w-full flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:border-yellow-500 bg-gray-50 transition text-left">
+                <span class="text-sm font-bold text-gray-800">Royal Gold (Premium)</span>
+                <div class="flex space-x-1">
+                    <span class="w-4 h-4 rounded-full bg-[#d4af37]"></span>
+                    <span class="w-4 h-4 rounded-full bg-[#121212]"></span>
+                </div>
+            </button>
+            <!-- Cyberpunk Violet -->
+            <button onclick="setTheme('violet')" class="w-full flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:border-purple-600 bg-gray-50 transition text-left">
+                <span class="text-sm font-bold text-gray-800">Cyberpunk Violet</span>
+                <div class="flex space-x-1">
+                    <span class="w-4 h-4 rounded-full bg-[#7c3aed]"></span>
+                    <span class="w-4 h-4 rounded-full bg-[#0f172a]"></span>
+                </div>
+            </button>
+            <!-- Vintage Emerald -->
+            <button onclick="setTheme('emerald')" class="w-full flex items-center justify-between p-3 rounded-lg border border-gray-200 hover:border-emerald-600 bg-gray-50 transition text-left">
+                <span class="text-sm font-bold text-gray-800">Vintage Esmeralda</span>
+                <div class="flex space-x-1">
+                    <span class="w-4 h-4 rounded-full bg-[#059669]"></span>
+                    <span class="w-4 h-4 rounded-full bg-[#f2ece4]"></span>
+                </div>
+            </button>
+        </div>
+    </div>
+
+    <!-- Carrito de Compras Drawer Flotante con Checkout integrado -->
+    <div id="cart-drawer" class="fixed top-0 right-0 h-full w-full sm:w-96 bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col border-l border-gray-200 text-gray-800">
+        <div class="p-6 bg-primary text-white flex justify-between items-center transition-colors duration-500">
+            <h3 class="text-xl font-heading font-bold uppercase tracking-wider"><i class="fas fa-shopping-cart mr-2"></i>Tu Pedido Express</h3>
+            <button onclick="toggleCart()" class="text-2xl hover:text-red-400 transition">&times;</button>
+        </div>
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Items del pedido se renderizan aquí dinámicamente -->
+            <p id="empty-cart-text" class="text-gray-500 text-center py-12 italic">No has agregado productos a tu lista.</p>
+        </div>
+        <div class="p-6 border-t border-gray-200 bg-gray-50">
+            <p class="text-xs text-gray-500 mb-4">Los precios y disponibilidad serán procesados al confirmar los datos de entrega en el siguiente paso.</p>
+            <button onclick="openCheckoutModal()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-4 rounded-xl uppercase tracking-wider flex items-center justify-center space-x-2 shadow-lg transition">
+                <i class="fas fa-check-double text-xl"></i>
+                <span>Comprar en Línea</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal de Checkout (Compra en Línea) -->
+    <div id="checkout-modal" class="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl text-gray-800">
+            <div class="p-6 bg-primary text-white flex justify-between items-center">
+                <h3 class="text-xl font-heading font-bold uppercase tracking-wider"><i class="fas fa-shipping-fast mr-2"></i>Datos de Entrega</h3>
+                <button onclick="closeCheckoutModal()" class="text-2xl hover:text-red-300">&times;</button>
+            </div>
+            <form id="checkout-form" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase mb-1">Nombre Completo *</label>
+                    <input type="text" id="checkout-name" required placeholder="Ej. Kevin Hernández" class="w-full p-3 rounded-lg border border-gray-300 outline-none focus:border-primary">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase mb-1">Teléfono WhatsApp *</label>
+                    <input type="tel" id="checkout-phone" required placeholder="Ej. +505 58486989" class="w-full p-3 rounded-lg border border-gray-300 outline-none focus:border-primary">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase mb-1">Dirección de Entrega / Barbería *</label>
+                    <textarea id="checkout-address" required rows="2" placeholder="Ej. Juigalpa, Chontales - Del colegio San Francisco..." class="w-full p-3 rounded-lg border border-gray-300 outline-none focus:border-primary"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase mb-1">Método de Envío</label>
+                    <select id="checkout-delivery" class="w-full p-3 rounded-lg border border-gray-300 outline-none focus:border-primary bg-white">
+                        <option value="CargoTrans">Envío Seguro Nacional por CargoTrans</option>
+                        <option value="SedeJuigalpa">Retiro en Sede Juigalpa (Chontales)</option>
+                    </select>
+                </div>
+                <div class="pt-4">
+                    <button type="button" onclick="submitPurchase()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-4 rounded-xl uppercase tracking-widest flex items-center justify-center space-x-2">
+                        <i class="fab fa-whatsapp text-lg"></i>
+                        <span>Confirmar y Enviar Pedido</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para Agregar / Subir Producto (Modo Administrador) -->
+    <div id="upload-modal" class="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl text-gray-800">
+            <div class="p-6 bg-primary text-white flex justify-between items-center">
+                <h3 class="text-xl font-heading font-bold uppercase tracking-wider"><i class="fas fa-plus-circle mr-2"></i>Añadir Nueva Herramienta</h3>
+                <button onclick="closeUploadModal()" class="text-2xl hover:text-red-300">&times;</button>
+            </div>
+            <form id="upload-form" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase mb-1">Nombre del Producto *</label>
+                    <input type="text" id="prod-name" required placeholder="Ej. Clipper WMARK NG-204" class="w-full p-3 rounded-lg border border-gray-300 outline-none focus:border-primary">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase mb-1">Marca *</label>
+                        <input type="text" id="prod-brand" required placeholder="Ej. WMARK, Wahl" class="w-full p-3 rounded-lg border border-gray-300 outline-none focus:border-primary">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase mb-1">Categoría *</label>
+                        <select id="prod-category" class="w-full p-3 rounded-lg border border-gray-300 outline-none focus:border-primary bg-white">
+                            <option value="clippers">Clipped / Cortadora</option>
+                            <option value="trimmers">Trimmer / Detalladora</option>
+                            <option value="capilares">Cuidado Capilar</option>
+                            <option value="accesorios">Accesorios de Barbería</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase mb-1">Gama (Para Asesor) *</label>
+                        <select id="prod-tier" class="w-full p-3 rounded-lg border border-gray-300 outline-none focus:border-primary bg-white">
+                            <option value="principiante">Principiante (Económica)</option>
+                            <option value="profesional">Profesional (Intermedia)</option>
+                            <option value="leyenda">Leyenda (Gama Élite)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase mb-1">Precio sugerido (Opcional)</label>
+                        <input type="text" id="prod-price" placeholder="Ej. Premium o C$ 1,500" class="w-full p-3 rounded-lg border border-gray-300 outline-none focus:border-primary">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase mb-1">Descripción del Producto *</label>
+                    <textarea id="prod-desc" required rows="2" placeholder="Especificaciones técnicas, potencia de motor, etc." class="w-full p-3 rounded-lg border border-gray-300 outline-none focus:border-primary"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase mb-1">Imagen de Referencia</label>
+                    <select id="prod-image" class="w-full p-3 rounded-lg border border-gray-300 outline-none focus:border-primary bg-white">
+                        <option value="imag1.webp">Wahl Cordless Magic Clip (Tu Foto Física)</option>
+                        <option value="imag2.jpeg">StyleCraft Instinct (Tu Foto Física)</option>
+                        <option value="imag3.jpg">BaBylissPRO Gold SkeletonFX (Tu Foto Física)</option>
+                        <option value="imag4.jpg">WMARK NG-X1 Maglev (Tu Foto Física)</option>
+                        <option value="imag5.jpg">Kemei KM-2296 Professional (Tu Foto Física)</option>
+                        <option value="imag6.webp">VGR V-880 Professional (Tu Foto Física)</option>
+                        <option value="imag7.jpg">Ceras, Geles y Pomadas (Foto Cosméticos)</option>
+                    </select>
+                </div>
+                <div class="pt-4">
+                    <button type="button" onclick="saveNewProduct()" class="w-full bg-primary text-white font-bold py-4 rounded-xl uppercase tracking-widest hover:bg-blue-800 transition">
+                        Guardar y Publicar en la Web
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Botones Flotantes de Redes -->
+    <div class="fixed bottom-6 left-6 z-40 flex flex-col items-center">
+        <a href="https://www.facebook.com/share/1L2W25ZBFD/" target="_blank" class="float-btn btn-facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.tiktok.com/@legends.store11" target="_blank" class="float-btn btn-tiktok"><i class="fab fa-tiktok"></i></a>
+        <a href="https://wa.me/50558486989?text=Hola,%20me%20gustaría%20obtener%20más%20información" target="_blank" class="float-btn btn-whatsapp"><i class="fab fa-whatsapp text-2xl"></i></a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=2070" alt="[Imagen de Barbería de Leyenda]" class="w-full h-full object-cover">
+            <div id="hero-overlay" class="absolute inset-0 hero-gradient"></div>
+        </div>
+        <div class="container mx-auto px-4 relative z-10 text-center text-white" data-aos="fade-up">
+            <h1 class="text-5xl md:text-8xl font-heading font-bold mb-4 uppercase leading-tight">Legends Store el aliado perfecto de los barberos</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto font-light opacity-90 italic">Encuentras máquinas, repuestos, productos capilares, y accesorios para llevar tu barbería al siguiente nivel.</p>
+            <div class="flex flex-col md:flex-row justify-center space-y-4 md:space-y-0 md:space-x-6">
+                <a href="#gallery" class="bg-primary text-white px-10 py-4 rounded-md font-bold text-lg uppercase tracking-widest hover:bg-blue-800 transition-colors duration-500">Ver Catálogo</a>
+                <a href="#advisor" class="bg-emerald-500 text-white px-10 py-4 rounded-md font-bold text-lg uppercase tracking-widest hover:bg-emerald-600 transition flex items-center justify-center"><i class="fas fa-magic mr-2"></i>Asesor de Máquinas</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Endless Brand Marquee (Carrusel de Marcas) -->
+    <div class="bg-white py-6 border-y border-gray-300 overflow-hidden transition-colors duration-500">
+        <div class="marquee-inner">
+            <!-- Set de Logos 1 -->
+            <div class="flex space-x-16 items-center justify-around text-2xl font-bold tracking-widest font-heading text-gray-400 uppercase shrink-0 min-w-full">
+                <span><i class="fas fa-bolt text-primary mr-2 transition-colors duration-500"></i>WMARK</span>
+                <span><i class="fas fa-crown text-primary mr-2 transition-colors duration-500"></i>StyleCraft</span>
+                <span><i class="fas fa-star text-primary mr-2 transition-colors duration-500"></i>WAHL</span>
+                <span><i class="fas fa-gem text-primary mr-2 transition-colors duration-500"></i>BabyLiss</span>
+                <span><i class="fas fa-shield-alt text-primary mr-2 transition-colors duration-500"></i>Kemei</span>
+                <span><i class="fas fa-fire text-primary mr-2 transition-colors duration-500"></i>VGR</span>
+            </div>
+            <!-- Duplicado para Scroll Infinito -->
+            <div class="flex space-x-16 items-center justify-around text-2xl font-bold tracking-widest font-heading text-gray-400 uppercase shrink-0 min-w-full">
+                <span><i class="fas fa-bolt text-primary mr-2 transition-colors duration-500"></i>WMARK</span>
+                <span><i class="fas fa-crown text-primary mr-2 transition-colors duration-500"></i>StyleCraft</span>
+                <span><i class="fas fa-star text-primary mr-2 transition-colors duration-500"></i>WAHL</span>
+                <span><i class="fas fa-gem text-primary mr-2 transition-colors duration-500"></i>BabyLiss</span>
+                <span><i class="fas fa-shield-alt text-primary mr-2 transition-colors duration-500"></i>Kemei</span>
+                <span><i class="fas fa-fire text-primary mr-2 transition-colors duration-500"></i>VGR</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section (5000+) -->
+    <div class="bg-primary py-12 transition-colors duration-500">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center text-white">
+                <div data-aos="fade-up" data-aos-delay="100">
+                    <p class="text-5xl md:text-6xl font-heading font-bold text-yellow-400">5000+</p>
+                    <p class="uppercase tracking-widest text-sm opacity-80 mt-2">Productos Vendidos</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="200">
+                    <p class="text-5xl md:text-6xl font-heading font-bold text-yellow-400">98%</p>
+                    <p class="uppercase tracking-widest text-sm opacity-80 mt-2">Clientes Satisfechos</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="300">
+                    <p class="text-5xl md:text-6xl font-heading font-bold text-yellow-400">5 ★</p>
+                    <p class="uppercase tracking-widest text-sm opacity-80 mt-2">Calidad Profesional Garantizada</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="py-24 bg-customBg transition-colors duration-500">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-heading font-bold uppercase mb-4">Nuestros Productos y Servicios</h2>
+                <div class="w-24 h-1 bg-primary mx-auto mb-6 transition-colors duration-500"></div>
+                <p class="max-w-3xl mx-auto text-lg text-gray-700">En Legends Store ofrecemos herramientas y productos profesionales para barberos que buscan calidad, estilo y rendimiento en cada corte.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-cardBg p-8 rounded-xl shadow-lg border-b-4 border-primary card-transition hover:-translate-y-2" data-aos="flip-left">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center text-primary text-3xl mb-6 transition-colors duration-500">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 uppercase">Máquinas y Trimmers</h3>
+                    <p class="text-gray-600">Trabajamos con equipo de alta precisión ideales para fades, diseños y cortes modernos. Marcas: WMARK, StyleCraft, Kemei, VGR, WAHL, BaBylissPRO.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="bg-cardBg p-8 rounded-xl shadow-lg border-b-4 border-primary card-transition hover:-translate-y-2" data-aos="flip-left" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center text-primary text-3xl mb-6 transition-colors duration-500">
+                        <i class="fas fa-spray-can"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 uppercase">Productos Capilares</h3>
+                    <p class="text-gray-600">Ceras, geles, pomadas y productos originales de marcas internacionales de primer nivel: Rolda, L3vel3, Nishman, Nevada, Barber Style.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="bg-cardBg p-8 rounded-xl shadow-lg border-b-4 border-primary card-transition hover:-translate-y-2" data-aos="flip-left" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center text-primary text-3xl mb-6 transition-colors duration-500">
+                        <i class="fas fa-toolbox"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 uppercase">Accesorios</h3>
+                    <p class="text-gray-600">Capas, peines, navajas, brochas, y todo lo necesario para equipar tu barbería como un verdadero profesional.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-cardBg transition-colors duration-500 relative overflow-hidden">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center gap-16">
+            <div class="md:w-1/2" data-aos="fade-right">
+                <div class="relative">
+                    <img src="leg.png" alt="[Imagen de Corte de Pelo Profesional]" class="rounded-2xl shadow-2xl relative z-10">
+                    <div class="absolute -bottom-6 -right-6 w-full h-full border-4 border-primary rounded-2xl z-0 transition-colors duration-500"></div>
+                </div>
+            </div>
+            <div class="md:w-1/2" data-aos="fade-left">
+                <span class="text-primary font-bold tracking-widest uppercase text-sm transition-colors duration-500">Desde 2025</span>
+                <h2 class="text-4xl md:text-5xl font-heading font-bold uppercase mt-2 mb-6 leading-tight">Legends Store: donde nace el estilo profesional</h2>
+                <p class="text-lg text-gray-700 mb-8 italic">"Nadie nace siendo leyenda, se construye con esfuerzo, constancia y las herramientas correctas."</p>
+                
+                <div class="bg-primary/5 p-6 rounded-lg mb-8 border-l-4 border-primary transition-colors duration-500">
+                    <p class="text-gray-600 leading-relaxed">
+                        Surgimos un 19 de agosto del 2025 al observar el camino de muchos barberos con talento pero sin acceso a herramientas de calidad. Creamos un espacio para acompañar el crecimiento de cada barbero, desde sus inicios hasta su consolidación.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-bold uppercase text-primary mb-2 italic transition-colors duration-500"><i class="fas fa-bullseye mr-1"></i>Misión</h4>
+                        <p class="text-sm text-gray-600">Proveer productos de barbería y cuidado personal, contribuyendo al desarrollo profesional de nuestros clientes.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold uppercase text-primary mb-2 italic transition-colors duration-500"><i class="fas fa-eye mr-1"></i>Visión</h4>
+                        <p class="text-sm text-gray-600">Ser tienda líder referente en comercialización de productos en la región, reconocida por innovación y excelencia.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Asesor Virtual Inteligente -->
+    <section id="advisor" class="py-24 bg-gradient-to-br from-gray-900 to-black text-white relative">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="text-emerald-400 font-bold tracking-widest uppercase text-sm"><i class="fas fa-robot mr-1"></i> Recomendador en Tiempo Real</span>
+                <h2 class="text-4xl font-heading font-bold uppercase mt-2">Encuentra tu Máquina Ideal</h2>
+                <p class="text-gray-300 mt-2">Nuestro asesor inteligente analiza nuestro catálogo actual de marcas líderes y te sugiere el mejor equipo según tu perfil de barbero.</p>
+            </div>
+
+            <div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/10 shadow-2xl" data-aos="zoom-in">
+                <!-- Paso 1 -->
+                <div id="advisor-step-1" class="space-y-6">
+                    <p class="text-lg font-bold uppercase tracking-wide text-emerald-400">Paso 1: ¿Cuál es tu nivel de experiencia?</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <button onclick="selectAdvisor('level', 'principiante')" class="p-6 bg-white/5 hover:bg-primary rounded-xl border border-white/10 hover:border-primary text-left transition duration-300">
+                            <h4 class="font-bold text-xl mb-1">Principiante</h4>
+                            <p class="text-xs text-gray-300">Quiero aprender y equipar mi primer local de forma accesible.</p>
+                        </button>
+                        <button onclick="selectAdvisor('level', 'profesional')" class="p-6 bg-white/5 hover:bg-primary rounded-xl border border-white/10 hover:border-primary text-left transition duration-300">
+                            <h4 class="font-bold text-xl mb-1">Profesional</h4>
+                            <p class="text-xs text-gray-300">Trabajo diario continuo, busco potencia y precisión duradera.</p>
+                        </button>
+                        <button onclick="selectAdvisor('level', 'leyenda')" class="p-6 bg-white/5 hover:bg-primary rounded-xl border border-white/10 hover:border-primary text-left transition duration-300">
+                            <h4 class="font-bold text-xl mb-1">Leyenda</h4>
+                            <p class="text-xs text-gray-300">Busco lo mejor del mercado mundial (StyleCraft, Wahl, BaBylissPRO).</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Paso 2 (Inicialmente Oculto) -->
+                <div id="advisor-step-2" class="hidden space-y-6">
+                    <p class="text-lg font-bold uppercase tracking-wide text-emerald-400">Paso 2: ¿Cuál es tu enfoque de corte principal?</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <button onclick="selectAdvisor('focus', 'clippers')" class="p-6 bg-white/5 hover:bg-primary rounded-xl border border-white/10 text-left transition duration-300">
+                            <h4 class="font-bold text-xl mb-1">Fades y Desvanecidos</h4>
+                            <p class="text-xs text-gray-300">Buscando una cortadora de alta potencia (Clippers).</p>
+                        </button>
+                        <button onclick="selectAdvisor('focus', 'trimmers')" class="p-6 bg-white/5 hover:bg-primary rounded-xl border border-white/10 text-left transition duration-300">
+                            <h4 class="font-bold text-xl mb-1">Líneas y Detalles</h4>
+                            <p class="text-xs text-gray-300">Diseños, grabados y contornos ultra precisos (Trimmers).</p>
+                        </button>
+                        <button onclick="selectAdvisor('focus', 'capilares')" class="p-6 bg-white/5 hover:bg-primary rounded-xl border border-white/10 text-left transition duration-300">
+                            <h4 class="font-bold text-xl mb-1">Cuidado y Estilo</h4>
+                            <p class="text-xs text-gray-300">Pomadas, ceras y acabados excepcionales para el cliente.</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Resultado -->
+                <div id="advisor-result" class="hidden space-y-6 text-center py-6">
+                    <div class="inline-flex w-20 h-20 bg-emerald-500 text-white rounded-full items-center justify-center text-4xl mb-4">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h3 class="text-3xl font-heading font-bold uppercase tracking-wider text-emerald-400" id="recommended-title">¡Recomendación Inteligente!</h3>
+                    <p class="text-gray-300 max-w-lg mx-auto" id="recommended-desc">Nuestro asesor ha analizado los productos en stock y te sugiere la siguiente herramienta:</p>
+                    <div class="inline-block bg-white/10 p-6 rounded-2xl border border-white/20 mt-4 max-w-md w-full">
+                        <p class="text-xs uppercase text-gray-400">Equipo Sugerido</p>
+                        <p class="text-2xl font-bold text-emerald-300 my-1" id="recommended-model">StyleCraft Instinct</p>
+                        <p class="text-xs text-gray-300 italic" id="recommended-product-desc"></p>
+                    </div>
+                    <div class="flex justify-center space-x-4 pt-6">
+                        <button onclick="resetAdvisor()" class="px-6 py-3 border border-white/30 rounded-lg hover:bg-white/10 transition uppercase text-xs font-bold tracking-widest">Reiniciar Asesor</button>
+                        <button id="add-advisor-to-cart" class="px-6 py-3 bg-primary hover:bg-blue-800 text-white rounded-lg font-bold uppercase text-xs tracking-widest transition flex items-center"><i class="fas fa-cart-plus mr-2"></i>Añadir a mi Compra</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo de Productos con Carga/Subida Interactiva -->
+    <section id="gallery" class="py-24 bg-customBg transition-colors duration-500">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-12" data-aos="fade-up">
+                <div>
+                    <h2 class="text-4xl font-heading font-bold uppercase mb-2">Catálogo de Herramientas</h2>
+                    <p class="text-gray-700">Explora repuestos, herramientas y cosmética capilar original con garantía directa de fábrica.</p>
+                </div>
+                <div class="mt-6 lg:mt-0 flex flex-wrap gap-3 items-center">
+                    <!-- Botón para Abrir Modal de Subir Producto -->
+                    <button onclick="openUploadModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold p-3 px-5 rounded-full shadow-lg transition-all duration-300 flex items-center space-x-2 text-sm uppercase tracking-wider">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Subir Herramienta</span>
+                    </button>
+                    <!-- Filtros Dinámicos JS -->
+                    <div class="flex flex-wrap gap-1">
+                        <button id="btn-filter-todos" onclick="filterCategory('todos')" class="filter-btn px-4 py-2 bg-primary text-white rounded text-sm font-bold uppercase transition shadow duration-500">Todos</button>
+                        <button id="btn-filter-clippers" onclick="filterCategory('clippers')" class="filter-btn px-4 py-2 bg-cardBg text-gray-600 rounded text-sm font-bold uppercase transition shadow hover:bg-gray-100 duration-500">Clippers</button>
+                        <button id="btn-filter-trimmers" onclick="filterCategory('trimmers')" class="filter-btn px-4 py-2 bg-cardBg text-gray-600 rounded text-sm font-bold uppercase transition shadow hover:bg-gray-100 duration-500">Trimmers</button>
+                        <button id="btn-filter-capilares" onclick="filterCategory('capilares')" class="filter-btn px-4 py-2 bg-cardBg text-gray-600 rounded text-sm font-bold uppercase transition shadow hover:bg-gray-100 duration-500">Ceras y Cremas</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grilla de productos interactivos (se renderiza con JS desde el array de stock de localStorage) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="product-grid">
+                <!-- Se cargará dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 bg-cardBg transition-colors duration-500">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-heading font-bold uppercase text-center mb-16" data-aos="fade-up">Lo Que Dicen Nuestros Clientes</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-customBg/30 p-8 rounded-2xl relative transition-colors duration-500" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-quote-left text-primary text-4xl mb-6 opacity-30 transition-colors duration-500"></i>
+                    <p class="mb-6 italic">"Excelente calidad en las máquinas y muy buena atención. Totalmente recomendado para quienes inician su local."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold transition-colors duration-500">CM</div>
+                        <div class="ml-4">
+                            <p class="font-bold">Carlos M.</p>
+                            <p class="text-xs uppercase text-gray-500">Barbero Profesional</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-customBg/30 p-8 rounded-2xl relative transition-colors duration-500" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-quote-left text-primary text-4xl mb-6 opacity-30 transition-colors duration-500"></i>
+                    <p class="mb-6 italic">"Los productos llegaron rápidos y originales. Mi barbería ahora está más equipada y mis clientes lo notan."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold transition-colors duration-500">JR</div>
+                        <div class="ml-4">
+                            <p class="font-bold">Jhonatan R.</p>
+                            <p class="text-xs uppercase text-gray-500">Dueño de Barbería</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-customBg/30 p-8 rounded-2xl relative transition-colors duration-500" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-quote-left text-primary text-4xl mb-6 opacity-30 transition-colors duration-500"></i>
+                    <p class="mb-6 italic">"Legends Store tiene todo lo que un barbero necesita. Excelente soporte y asesoría en las marcas."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold transition-colors duration-500">DH</div>
+                        <div class="ml-4">
+                            <p class="font-bold">David H.</p>
+                            <p class="text-xs uppercase text-gray-500">Educador de Barbería</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-24 bg-customBg/10 transition-colors duration-500">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <h2 class="text-4xl font-heading font-bold uppercase text-center mb-12" data-aos="fade-up">Preguntas Frecuentes</h2>
+            <div class="space-y-4">
+                <div class="bg-cardBg border border-gray-200 rounded-lg overflow-hidden shadow-sm card-transition" data-aos="fade-up">
+                    <button class="w-full px-6 py-4 text-left font-bold flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+                        <span>¿Los productos cuentan con garantía de fábrica?</span>
+                        <i class="fas fa-chevron-down transition"></i>
+                    </button>
+                    <div class="px-6 py-0 max-h-0 overflow-hidden transition-all duration-300 bg-customBg/5">
+                        <p class="py-4 text-gray-600">Sí, todas nuestras máquinas y herramientas profesionales cuentan con garantía contra defectos de fabricación. Nos aseguramos de que recibas equipo original y funcional para tu jornada de trabajo.</p>
+                    </div>
+                </div>
+                <div class="bg-cardBg border border-gray-200 rounded-lg overflow-hidden shadow-sm card-transition" data-aos="fade-up">
+                    <button class="w-full px-6 py-4 text-left font-bold flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+                        <span>¿Realizan envíos fuera de Juigalpa?</span>
+                        <i class="fas fa-chevron-down transition"></i>
+                    </button>
+                    <div class="px-6 py-0 max-h-0 overflow-hidden transition-all duration-300 bg-customBg/5">
+                        <p class="py-4 text-gray-600">¡Claro! Realizamos envíos a todo el país. Coordinamos la entrega de forma segura a través de Cargotrans para que tus herramientas lleguen a la puerta de tu barbería o domicilio.</p>
+                    </div>
+                </div>
+                <div class="bg-cardBg border border-gray-200 rounded-lg overflow-hidden shadow-sm card-transition" data-aos="fade-up">
+                    <button class="w-full px-6 py-4 text-left font-bold flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+                        <span>¿Qué marcas de máquinas manejan en la tienda?</span>
+                        <i class="fas fa-chevron-down transition"></i>
+                    </button>
+                    <div class="px-6 py-0 max-h-0 overflow-hidden transition-all duration-300 bg-customBg/5">
+                        <p class="py-4 text-gray-600">Contamos con un catálogo de marcas líderes como WMARK, StyleCraft, Kemei, VGR, BaBylissPRO y Wahl. Seleccionamos cuidadosamente modelos que ofrecen potencia, durabilidad y precisión.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-cardBg transition-colors duration-500">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-16">
+                <div class="lg:w-1/2" data-aos="fade-right">
+                    <h2 class="text-4xl font-heading font-bold uppercase mb-6">Contáctanos</h2>
+                    <p class="text-lg text-gray-600 mb-12">Estamos aquí para ayudarte a elegir las mejores herramientas para tu éxito profesional.</p>
+                    
+                    <div class="space-y-8">
+                        <div class="flex items-start">
+                            <div class="text-primary text-2xl mr-6 transition-colors duration-500"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>
+                                <h4 class="font-bold uppercase text-sm">Dirección</h4>
+                                <p class="text-gray-600">Juigalpa Chontales - Del colegio San Francisco 20vrs al Sur.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="text-primary text-2xl mr-6 transition-colors duration-500"><i class="fas fa-phone-alt"></i></div>
+                            <div>
+                                <h4 class="font-bold uppercase text-sm">Teléfono / WhatsApp</h4>
+                                <p class="text-gray-600">+505 58486989 / +505 88776603</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="text-primary text-2xl mr-6 transition-colors duration-500"><i class="fas fa-clock"></i></div>
+                            <div>
+                                <h4 class="font-bold uppercase text-sm">Horario de Atención</h4>
+                                <p class="text-gray-600">Lunes a Sábado: 9:00 am - 6:00 pm</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:w-1/2" data-aos="fade-left">
+                    <div class="bg-customBg p-10 rounded-2xl shadow-xl transition-colors duration-500 border border-gray-300">
+                        <h3 class="text-2xl font-heading font-bold uppercase mb-6">Envíanos un Mensaje</h3>
+                        <form id="contact-form" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase mb-2">Nombre Completo</label>
+                                <input type="text" id="form-name" placeholder="Ej. Juan Pérez" class="w-full p-4 rounded-lg bg-cardBg border border-transparent focus:border-primary outline-none transition duration-500">
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase mb-2">Teléfono</label>
+                                    <input type="tel" id="form-phone" placeholder="+505" class="w-full p-4 rounded-lg bg-cardBg border border-transparent focus:border-primary outline-none transition duration-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase mb-2">Email</label>
+                                    <input type="email" id="form-email" placeholder="correo@ejemplo.com" class="w-full p-4 rounded-lg bg-cardBg border border-transparent focus:border-primary outline-none transition duration-500">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase mb-2">¿Qué estás buscando?</label>
+                                <textarea rows="4" id="form-message" placeholder="Cuéntanos qué herramientas necesitas..." class="w-full p-4 rounded-lg bg-cardBg border border-transparent focus:border-primary outline-none transition duration-500"></textarea>
+                            </div>
+                            <button type="button" onclick="handleSubmit()" class="w-full bg-primary text-white py-4 rounded-lg font-bold uppercase tracking-widest hover:bg-blue-800 transition-colors duration-500">Enviar Solicitud</button>
+                        </form>
+                        <div id="success-msg" class="hidden mt-4 p-4 bg-green-100 text-green-700 rounded-lg text-center font-bold">
+                            ¡Gracias! En breve un asesor se contactará con usted.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 text-white py-16 transition-colors duration-500 border-t border-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <!-- Logo con Icono en Footer -->
+                    <div class="flex items-center space-x-2 mb-6">
+                        <i class="fas fa-crown text-3xl text-primary transition-colors duration-500"></i>
+                        <span class="text-3xl font-heading font-bold text-white tracking-tighter italic">LEGENDS STORE</span>
+                    </div>
+                    <p class="text-gray-400 max-w-md mb-6 italic">Somos el aliado estratégico de los barberos en Nicaragua. Especialistas en alta gama para quienes no se conforman con lo ordinario.</p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.facebook.com/share/1L2W25ZBFD/" target="_blank" class="w-10 h-10 border border-gray-700 flex items-center justify-center rounded-full hover:bg-primary hover:border-primary transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.tiktok.com/@legends.store11" target="_blank" class="w-10 h-10 border border-gray-700 flex items-center justify-center rounded-full hover:bg-primary hover:border-primary transition"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://wa.me/50558486989" target="_blank" class="w-10 h-10 border border-gray-700 flex items-center justify-center rounded-full hover:bg-primary hover:border-primary transition"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold uppercase mb-6 text-sm">Navegación</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li><a href="#home" class="hover:text-white transition">Inicio</a></li>
+                        <li><a href="#about" class="hover:text-white transition">Nosotros</a></li>
+                        <li><a href="#gallery" class="hover:text-white transition">Catálogo</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold uppercase mb-6 text-sm">Sede Juigalpa</h4>
+                    <p class="text-gray-400 text-sm mb-4">Del colegio San Francisco 20vrs al Sur.</p>
+                    <p class="text-gray-400 text-sm italic">"Donde nace el estilo profesional"</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 uppercase tracking-widest">
+                <p>&copy; 2026 Legends Store. Todos los derechos reservados.</p>
+                <p>Nicaragua - Herramientas de Barbería Premium</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // AOS Animation
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 50
+        });
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu.classList.contains('translate-x-full')) {
+                menu.classList.remove('translate-x-full');
+                menu.classList.add('translate-x-0');
+            } else {
+                menu.classList.remove('translate-x-0');
+                menu.classList.add('translate-x-full');
+            }
+        }
+
+        // FAQ Accordion
+        function toggleFaq(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('i');
+            
+            document.querySelectorAll('.px-6.py-0.max-h-0').forEach(el => {
+                if(el !== content) {
+                    el.style.maxHeight = '0';
+                    el.previousElementSibling.querySelector('i').style.transform = 'rotate(0deg)';
+                }
+            });
+
+            if (content.style.maxHeight === '500px') {
+                content.style.maxHeight = '0';
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                content.style.maxHeight = '500px';
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // --- BASE DE DATOS DE PRODUCTOS DE LA TIENDA CON FOTOS FISICAS REALES ---
+        const defaultProducts = [
+            {
+                id: "prod-wahl-magic",
+                name: "Wahl Professional 5 Star Cordless Magic Clip",
+                brand: "WAHL",
+                category: "clippers",
+                tier: "profesional",
+                price: "Premium",
+                desc: "La máquina clipper inalámbrica más vendida del mundo. Equipada con cuchilla Stagger-Tooth (dientes escalonados) de alta precisión y tecnología de retroalimentación acústica Crunch Blade.",
+                image: "imag1.webp"
+            },
+            {
+                id: "prod-stylecraft-instinct",
+                name: "StyleCraft Instinct Vector Motor Clipper",
+                brand: "StyleCraft",
+                category: "clippers",
+                tier: "leyenda",
+                price: "Élite",
+                desc: "Equipada con el revolucionario motor vectorial intuitivo de 11,500 RPM que adapta dinámicamente la fuerza al grosor del cabello. Cuchilla DLC Black Diamond Carbon.",
+                image: "imag2.jpeg"
+            },
+            {
+                id: "prod-babyliss-skeleton",
+                name: "BaBylissPRO Gold SkeletonFX Trimmer",
+                brand: "BaBylissPRO",
+                category: "trimmers",
+                tier: "leyenda",
+                price: "Premium",
+                desc: "La recortadora de contornos más deseada por profesionales. Cuenta con cuchilla en T expuesta en 360 grados, motor sin escobillas diseñado por Ferrari y carcasa metálica ultra resistente.",
+                image: "imag3.jpg"
+            },
+            {
+                id: "prod-wmark-ng-x1",
+                name: "WMARK NG-X1 Maglev Professional Clipper",
+                brand: "WMARK",
+                category: "clippers",
+                tier: "profesional",
+                price: "Profesional",
+                desc: "Clipper con motor magnético de levitación de alta velocidad a 10,000 RPM. Gran potencia constante de corte para un desvanecido uniforme con batería de litio de alto rendimiento.",
+                image: "imag4.jpg"
+            },
+            {
+                id: "prod-kemei-2296",
+                name: "Kemei KM-2296 Professional Clipper",
+                brand: "Kemei",
+                category: "clippers",
+                tier: "principiante",
+                price: "Accesible",
+                desc: "Excelente rendimiento para quienes inician en barbería. Cuchilla texturizada anticalentamiento con diseño ergonómico y base de carga incluida.",
+                image: "imag5.jpg"
+            },
+            {
+                id: "prod-vgr-v880",
+                name: "VGR V-880 Professional Trimmer",
+                brand: "VGR",
+                category: "trimmers",
+                tier: "principiante",
+                price: "Económico",
+                desc: "Trimmer de precisión con motor de alto rendimiento y cuchilla ultra-fina en forma de T de acero inoxidable. Ideal para patillas, contornos y diseños creativos.",
+                image: "imag6.webp"
+            },
+            {
+                id: "prod-rolda-wax",
+                name: "Rolda White Hair Fiber Wax (5.29 oz)",
+                brand: "Rolda",
+                category: "capilares",
+                tier: "profesional",
+                price: "Original",
+                desc: "Cera con fibra texturizadora enriquecida con Bio-Elixir de 10 aceites naturales. Aporta volumen, textura limpia, fijación media y brillo natural bajo.",
+                image: "imag7.jpg"
+            },
+            {
+                id: "prod-l3vel3-pomade",
+                name: "L3VEL3 Transparent Styling Pomade (150 ml)",
+                brand: "Level 3",
+                category: "capilares",
+                tier: "leyenda",
+                price: "Premium",
+                desc: "Pomada de fijación extrema infundida con queratina para un cabello suave, brillante y protegido contra daños y frizz. No deja residuos y es ideal para peinados definidos.",
+                image: "imag8.jpg"
+            },
+            {
+                id: "prod-nevada-wax",
+                name: "Nevada Barbershop Medium Styling Wax",
+                brand: "Nevada Barbershop",
+                category: "capilares",
+                tier: "principiante",
+                price: "Original",
+                desc: "Cera de modelado tradicional para barberos. Otorga una fijación flexible de nivel medio con un fresco aroma masculino ideal para el peinado diario.",
+                image: "imag9.png"
+            },
+            {
+                id: "prod-nishman-wax",
+                name: "Nishman Matte Finish M9 Hair Styling Wax (100 ml)",
+                brand: "Nishman",
+                category: "capilares",
+                tier: "profesional",
+                price: "Original",
+                desc: "Cera con base de arcilla para acabado completamente opaco y mate. Proporciona fijación ultra fuerte y duradera para peinados rebeldes.",
+                image: "imag10.jpg"
+            },
+            {
+                id: "prod-barberstyle-gel",
+                name: "Gel Barber Style Extra Firm Fixative",
+                brand: "Barber Style",
+                category: "capilares",
+                tier: "principiante",
+                price: "Económico",
+                desc: "Gel clásico de fijación extra-fuerte enriquecido con multivitaminas. Otorga brillo húmedo de larga duración libre de escamas.",
+                image: "imag11.jpg"
+            }
+        ];
+
+        let storeProducts = [];
+
+        // Inicializar o Cargar Stock de LocalStorage
+        function initProductDatabase() {
+            const localStock = localStorage.getItem('legends-store-stock');
+            if (localStock) {
+                const parsed = JSON.parse(localStock);
+                // Forzar actualización si no se tiene la versión con las imágenes locales actualizadas
+                if (parsed.length < 15 || !parsed.some(p => p.image === "imag1.webp")) {
+                    storeProducts = [...defaultProducts];
+                    localStorage.setItem('legends-store-stock', JSON.stringify(storeProducts));
+                } else {
+                    storeProducts = parsed;
+                }
+            } else {
+                storeProducts = [...defaultProducts];
+                localStorage.setItem('legends-store-stock', JSON.stringify(storeProducts));
+            }
+            renderProductGrid();
+        }
+
+        // Renderizar Catálogo Dinámico con imágenes reales y fallbacks
+        function renderProductGrid() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+
+            storeProducts.forEach(prod => {
+                const card = document.createElement('div');
+                card.className = "product-card bg-cardBg rounded-xl shadow-lg overflow-hidden group card-transition";
+                card.setAttribute('data-category', prod.category);
+                
+                // Usamos un fallback a unsplash en caso de error de conexión en la imagen específica
+                card.innerHTML = `
+                    <div class="relative overflow-hidden h-80 bg-white flex items-center justify-center p-4">
+                        <img src="${prod.image}" 
+                             onerror="this.src='imagenes/default.webp" 
+                             alt="imagenes" 
+                             class="max-h-full max-w-full object-contain transition duration-500 group-hover:scale-110">
+                        <span class="absolute top-4 left-4 bg-primary text-white font-bold text-xs uppercase px-3 py-1 rounded transition-colors duration-500">${prod.brand}</span>
+                        <span class="absolute top-4 right-4 bg-emerald-600 text-white font-bold text-xs uppercase px-3 py-1 rounded">${prod.price || 'Consultar'}</span>
+                    </div>
+                    <div class="p-6 border-t border-gray-100">
+                        <h3 class="font-bold uppercase text-base mb-1 text-gray-900 group-hover:text-primary transition-colors">${prod.name}</h3>
+                        <p class="text-xs uppercase text-primary font-semibold mb-3 transition-colors duration-500">Gama: ${prod.tier}</p>
+                        <p class="text-xs text-gray-500 mb-6 line-clamp-3 leading-relaxed">${prod.desc}</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs uppercase tracking-wider text-gray-400 font-bold"><i class="fas fa-box-open mr-1"></i>En Stock</span>
+                            <button onclick="addToCart('${prod.name}')" class="bg-primary hover:bg-blue-800 text-white px-5 py-2.5 rounded-lg text-xs uppercase font-bold tracking-wider transition-colors duration-500 flex items-center space-x-1">
+                                <i class="fas fa-cart-plus"></i> <span>Pedir</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // --- STREAMING_CHUNK:Configuring add-to-cart operations and modal popups... ---
+        // Modal para Agregar Herramienta (Administrador)
+        function openUploadModal() {
+            document.getElementById('upload-modal').classList.remove('hidden');
+        }
+        function closeUploadModal() {
+            document.getElementById('upload-modal').classList.add('hidden');
+        }
+
+        function saveNewProduct() {
+            const name = document.getElementById('prod-name').value;
+            const brand = document.getElementById('prod-brand').value;
+            const category = document.getElementById('prod-category').value;
+            const tier = document.getElementById('prod-tier').value;
+            const price = document.getElementById('prod-price').value || 'Original';
+            const desc = document.getElementById('prod-desc').value;
+            const image = document.getElementById('prod-image').value;
+
+            if (!name || !brand || !desc) {
+                alertCustom("Por favor completa los campos obligatorios (*)");
+                return;
+            }
+
+            const newProd = {
+                id: 'prod-' + Date.now(),
+                name,
+                brand,
+                category,
+                tier,
+                price,
+                desc,
+                image
+            };
+
+            storeProducts.push(newProd);
+            localStorage.setItem('legends-store-stock', JSON.stringify(storeProducts));
+            
+            // Recargar Catálogo
+            renderProductGrid();
+            closeUploadModal();
+            document.getElementById('upload-form').reset();
+            alertCustom("¡Nueva herramienta guardada y publicada en la web!");
+        }
+
+        // --- SISTEMA DEL CARRO DE COMPRAS FLOTANTE (Compra en Línea) ---
+        let cart = [];
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            if (drawer.classList.contains('translate-x-full')) {
+                drawer.classList.remove('translate-x-full');
+                drawer.classList.add('translate-x-0');
+            } else {
+                drawer.classList.remove('translate-x-0');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        function addToCart(productName) {
+            const exists = cart.find(item => item.name === productName);
+            if (exists) {
+                exists.quantity += 1;
+            } else {
+                cart.push({ name: productName, quantity: 1 });
+            }
+            updateCartUI();
+            
+            // Animación temporal en el botón de compras
+            const countBadge = document.getElementById('cart-count');
+            countBadge.classList.add('scale-150', 'bg-emerald-400');
+            setTimeout(() => {
+                countBadge.classList.remove('scale-150', 'bg-emerald-400');
+            }, 300);
+        }
+
+        // --- STREAMING_CHUNK:Adding checkout and form handlers... ---
+        function removeFromCart(productName) {
+            cart = cart.filter(item => item.name !== productName);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const emptyText = document.getElementById('empty-cart-text');
+            const countBadge = document.getElementById('cart-count');
+            
+            // Total productos
+            const totalCount = cart.reduce((acc, item) => acc + item.quantity, 0);
+            countBadge.innerText = totalCount;
+
+            // Renderizado
+            cartItemsContainer.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItemsContainer.appendChild(emptyText);
+                return;
+            }
+
+            cart.forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = "flex justify-between items-center bg-gray-100 p-3 rounded-lg border border-gray-200 text-gray-800";
+                itemDiv.innerHTML = `
+                    <div class="flex-1">
+                        <p class="font-bold text-xs">${item.name}</p>
+                        <p class="text-[10px] text-gray-500">Cantidad: ${item.quantity}</p>
+                    </div>
+                    <button onclick="removeFromCart('${item.name}')" class="text-red-500 hover:text-red-700 text-sm p-1 ml-2">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                `;
+                cartItemsContainer.appendChild(itemDiv);
+            });
+        }
+
+        // Pasarela de Compra (Checkout Modals)
+        function openCheckoutModal() {
+            if (cart.length === 0) {
+                alertCustom("Agrega primero alguna herramienta al carrito.");
+                return;
+            }
+            toggleCart(); // Cerrar drawer
+            document.getElementById('checkout-modal').classList.remove('hidden');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').classList.add('hidden');
+        }
+
+        function submitPurchase() {
+            const name = document.getElementById('checkout-name').value;
+            const phone = document.getElementById('checkout-phone').value;
+            const address = document.getElementById('checkout-address').value;
+            const delivery = document.getElementById('checkout-delivery').value;
+
+            if (!name || !phone || !address) {
+                alertCustom("Por favor completa los datos obligatorios.");
+                return;
+            }
+
+            // Construcción del mensaje para WhatsApp
+            let orderMsg = `*¡NUEVO PEDIDO DE COMPRA EN LÍNEA - LEGENDS STORE!*\n\n`;
+            orderMsg += `*Cliente:* ${name}\n`;
+            orderMsg += `*Teléfono:* ${phone}\n`;
+            orderMsg += `*Dirección:* ${address}\n`;
+            orderMsg += `*Tipo de Entrega:* ${delivery === 'CargoTrans' ? 'Envío Asegurado por CargoTrans' : 'Retiro en Sede Juigalpa'}\n\n`;
+            orderMsg += `*Lista de Productos Solicitados:*\n`;
+            
+            cart.forEach((item, index) => {
+                orderMsg += `${index + 1}. *${item.name}* x${item.quantity}\n`;
+            });
+
+            orderMsg += `\n_Por favor confirmar costo total y tiempos de entrega._`;
+
+            // Redirección directa para compra exitosa por WhatsApp
+            const encoded = encodeURIComponent(orderMsg);
+            window.open(`https://wa.me/50558486989?text=${encoded}`, '_blank');
+
+            // Limpieza
+            cart = [];
+            updateCartUI();
+            closeCheckoutModal();
+            document.getElementById('checkout-form').reset();
+            alertCustom("¡Tu pedido ha sido procesado! Redirigiendo a WhatsApp...");
+        }
+
+        // --- STREAMING_CHUNK:Implementing filters and virtual advisor algorithms... ---
+        // --- FILTROS DE CATEGORÍA ---
+        function filterCategory(cat) {
+            const cards = document.querySelectorAll('.product-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-primary', 'text-white');
+                btn.classList.add('bg-cardBg', 'text-gray-600');
+                btn.style.backgroundColor = 'var(--color-card-bg)';
+                btn.style.color = 'var(--color-text)';
+            });
+
+            // Resolver el botón actual dinámicamente
+            const activeBtn = document.getElementById(`btn-filter-${cat}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-cardBg');
+                activeBtn.classList.add('bg-primary', 'text-white');
+                activeBtn.style.backgroundColor = 'var(--color-primary)';
+                activeBtn.style.color = '#ffffff';
+            }
+
+            cards.forEach(card => {
+                if (cat === 'todos' || card.getAttribute('data-category') === cat) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // --- ASESOR VIRTUAL INTELIGENTE (Analiza stock real de la base de datos) ---
+        let advisorState = { level: '', focus: '' };
+
+        function selectAdvisor(type, val) {
+            advisorState[type] = val;
+            if (type === 'level') {
+                document.getElementById('advisor-step-1').classList.add('hidden');
+                document.getElementById('advisor-step-2').classList.remove('hidden');
+            } else if (type === 'focus') {
+                document.getElementById('advisor-step-2').classList.add('hidden');
+                calculateAdvisorResult();
+            }
+        }
+
+        let currentlyRecommendedProduct = null;
+
+        function calculateAdvisorResult() {
+            const resultDiv = document.getElementById('advisor-result');
+            const desc = document.getElementById('recommended-desc');
+            const model = document.getElementById('recommended-model');
+            const pDesc = document.getElementById('recommended-product-desc');
+            const addBtn = document.getElementById('add-advisor-to-cart');
+
+            // Filtrar sobre storeProducts (productos actuales subidos o iniciales)
+            const matchedProducts = storeProducts.filter(p => 
+                p.category === advisorState.focus && p.tier === advisorState.level
+            );
+
+            let recommendedProduct = null;
+
+            if (matchedProducts.length > 0) {
+                // Encontrado en stock real
+                recommendedProduct = matchedProducts[0];
+            } else {
+                // Fallback inteligente: buscar por categoría de todos modos
+                const fallbackCat = storeProducts.filter(p => p.category === advisorState.focus);
+                if (fallbackCat.length > 0) {
+                    recommendedProduct = fallbackCat[0];
+                } else {
+                    // Fallback absoluto por si borran todos
+                    recommendedProduct = storeProducts[0];
+                }
+            }
+
+            if (recommendedProduct) {
+                currentlyRecommendedProduct = recommendedProduct.name;
+                model.innerText = recommendedProduct.name;
+                pDesc.innerText = `Marca: ${recommendedProduct.brand} | ${recommendedProduct.desc}`;
+                desc.innerText = `De acuerdo a tu nivel de experiencia "${advisorState.level}" y tu especialidad deseada, te sugerimos este equipo disponible en nuestra tienda:`;
+                
+                // Configurar acción para agregar directo al carrito
+                addBtn.onclick = function() {
+                    addToCart(recommendedProduct.name);
+                    alertCustom(`¡${recommendedProduct.name} agregado al carrito!`);
+                };
+            }
+
+            resultDiv.classList.remove('hidden');
+        }
+
+        function resetAdvisor() {
+            advisorState = { level: '', focus: '' };
+            currentlyRecommendedProduct = null;
+            document.getElementById('advisor-result').classList.add('hidden');
+            document.getElementById('advisor-step-2').classList.add('hidden');
+            document.getElementById('advisor-step-1').classList.remove('hidden');
+        }
+
+        // --- STREAMING_CHUNK:Configuring color palettes and theme handlers... ---
+        // --- SISTEMA INTERACTIVO DE TEMAS DE COLORES ---
+        const themes = {
+            blue: {
+                primary: '#0137ad',
+                primaryRGB: '1, 55, 173',
+                secondary: '#7c3aed',
+                bg: '#cfc9c9',
+                text: '#0c0d0d',
+                cardBg: '#ffffff',
+                darkPanel: '#111827',
+                glassRGB: '255, 255, 255'
+            },
+            gold: {
+                primary: '#d4af37',
+                primaryRGB: '212, 175, 55',
+                secondary: '#ffffff',
+                bg: '#121212',
+                text: '#f3f4f6',
+                cardBg: '#1e1e1e',
+                darkPanel: '#0a0a0a',
+                glassRGB: '18, 18, 18'
+            },
+            violet: {
+                primary: '#7c3aed',
+                primaryRGB: '124, 58, 237',
+                secondary: '#38bdf8',
+                bg: '#0f172a',
+                text: '#f8fafc',
+                cardBg: '#1e293b',
+                darkPanel: '#020617',
+                glassRGB: '15, 23, 42'
+            },
+            emerald: {
+                primary: '#059669',
+                primaryRGB: '5, 150, 105',
+                secondary: '#d97706',
+                bg: '#f4f1ea',
+                text: '#2d251e',
+                cardBg: '#ffffff',
+                darkPanel: '#112219',
+                glassRGB: '244, 241, 234'
+            }
+        };
+
+        function setTheme(themeName) {
+            const theme = themes[themeName];
+            if (!theme) return;
+
+            const root = document.documentElement;
+            root.style.setProperty('--color-primary', theme.primary);
+            root.style.setProperty('--color-primary-rgb', theme.primaryRGB);
+            root.style.setProperty('--color-secondary', theme.secondary);
+            root.style.setProperty('--color-bg', theme.bg);
+            root.style.setProperty('--color-text', theme.text);
+            root.style.setProperty('--color-card-bg', theme.cardBg);
+            root.style.setProperty('--color-dark-panel', theme.darkPanel);
+            root.style.setProperty('--color-glass-rgb', theme.glassRGB);
+
+            const body = document.body;
+            if (themeName === 'gold' || themeName === 'violet') {
+                body.classList.add('dark-theme');
+                document.querySelectorAll('.text-gray-700, .text-gray-600').forEach(el => {
+                    el.classList.add('text-gray-300');
+                    el.classList.remove('text-gray-700', 'text-gray-600');
+                });
+            } else {
+                body.classList.remove('dark-theme');
+                document.querySelectorAll('.text-gray-300').forEach(el => {
+                    if (!el.closest('#advisor') && !el.closest('footer') && !el.closest('#cart-drawer')) {
+                        el.classList.add('text-gray-600');
+                        el.classList.remove('text-gray-300');
+                    }
+                });
+            }
+
+            localStorage.setItem('legends-theme', themeName);
+            
+            setTimeout(() => {
+                toggleThemePanel();
+                alertCustom(`Atmósfera de Barbería: ${themeName.toUpperCase()}`);
+            }, 200);
+        }
+
+        // Panel de configuración de estilos
+        function toggleThemePanel() {
+            const panel = document.getElementById('theme-panel');
+            if (panel.classList.contains('scale-0')) {
+                panel.classList.remove('scale-0');
+                panel.classList.add('scale-100');
+            } else {
+                panel.classList.remove('scale-100');
+                panel.classList.add('scale-0');
+            }
+        }
+
+        // --- CUSTOM ALERT MODAL ---
+        function alertCustom(msg) {
+            const oldAlerts = document.querySelectorAll('.custom-alert-box');
+            oldAlerts.forEach(el => el.remove());
+
+            const alertBox = document.createElement('div');
+            alertBox.className = "custom-alert-box fixed top-24 left-1/2 transform -translate-x-1/2 z-50 bg-gray-900/95 text-white py-3 px-6 rounded-xl shadow-2xl border border-primary font-bold text-sm tracking-wide transition-opacity duration-300";
+            alertBox.style.borderWidth = '2px';
+            alertBox.innerText = msg;
+            document.body.appendChild(alertBox);
+            setTimeout(() => {
+                alertBox.style.opacity = '0';
+                setTimeout(() => alertBox.remove(), 300);
+            }, 3000);
+        }
+
+        // Formulario de contacto tradicional
+        function handleSubmit() {
+            const name = document.getElementById('form-name').value;
+            const phone = document.getElementById('form-phone').value;
+
+            if(!name || !phone) {
+                alertCustom("Por favor completa los campos obligatorios (Nombre y Teléfono)");
+                return;
+            }
+
+            const success = document.getElementById('success-msg');
+            success.classList.remove('hidden');
+            document.getElementById('contact-form').reset();
+            setTimeout(() => success.classList.add('hidden'), 5000);
+        }
+
+        // Cargar stock y configuraciones al arrancar la web
+        window.addEventListener('DOMContentLoaded', () => {
+            initProductDatabase();
+
+            const savedTheme = localStorage.getItem('legends-theme') || 'blue';
+            if (savedTheme !== 'blue') {
+                setTheme(savedTheme);
+            }
+        });
+    </script>
+</body>
+</html>
